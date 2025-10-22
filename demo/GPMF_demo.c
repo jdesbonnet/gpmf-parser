@@ -490,11 +490,13 @@ GPMF_ERR readMP4File(char* filename)
 											}
 											else if (type_samples == 0) //no TYPE structure
 											{
-												if (fuzzloopcount == 0) printf("%.3f%s, ", *ptr++, units[j % unit_samples]);
+												//if (fuzzloopcount == 0) printf("%.4f%s, ", *ptr++, units[j % unit_samples]);
+												if (fuzzloopcount == 0) printf("%.4f, ", *ptr++);
 											}
 											else if (complextype[j] != 'F')
 											{
-												if (fuzzloopcount == 0) printf("%.3f%s, ", *ptr++, units[j % unit_samples]);
+												//if (fuzzloopcount == 0) printf("%.7f%s, ", *ptr++, units[j % unit_samples]); // was .3
+												if (fuzzloopcount == 0) printf("%.7f, ", *ptr++); // was .3												
 												pos += GPMF_SizeofType((GPMF_SampleType)complextype[j]);
 											}
 											else if (type_samples && complextype[j] == GPMF_TYPE_FOURCC)
